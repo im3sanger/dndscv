@@ -247,7 +247,7 @@ dndscv = function(mutations, gene_list = NULL, refdb = "hg19", sm = "192r_3w", k
   # Replacing "." or "" entries with "-" for proper indel handling
   mutations$ref[mutations$ref %in% c("",".")] = "-"
   mutations$mut[mutations$mut %in% c("",".")] = "-"
-  
+
   # Start and end position of each mutation
   mutations$end = mutations$start = mutations$pos
   l = nchar(mutations$ref)-1 # Deletions of multiple bases
@@ -611,7 +611,7 @@ dndscv = function(mutations, gene_list = NULL, refdb = "hg19", sm = "192r_3w", k
       nbrdf = cbind(genemuts[,c("n_syn","exp_syn")], covs)
 
       # Negative binomial regression for substitutions
-      if (nrow(genemuts)<mingenecovs) { # If there are <500 genes, we run the regression without covariates
+      if (nrow(genemuts)<mingenecovs) { # If there are <mingenecovs genes, we run the regression without covariates
         model = MASS::glm.nb(n_syn ~ offset(log(exp_syn)) - 1 , data = nbrdf)
       } else {
         model = tryCatch({
@@ -772,7 +772,7 @@ dndscv = function(mutations, gene_list = NULL, refdb = "hg19", sm = "192r_3w", k
         nbrdf_all = geneindels[,c("n_indused","exp_unif")]
       } else {
         nbrdf = cbind(geneindels[,c("n_indused","exp_unif")], covs)[!geneindels[,6],] # We exclude known drivers from the fit
-        if (sum(!geneindels$excl)<500) { # If there are <500 genes, we run the regression without covariates
+        if (sum(!geneindels$excl)<mingenecovs) { # If there are <mingenecovs genes, we run the regression without covariates
           model = MASS::glm.nb(n_indused ~ offset(log(exp_unif)) - 1 , data = nbrdf)
         } else {
           model = tryCatch({
