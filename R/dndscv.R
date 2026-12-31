@@ -615,10 +615,12 @@ dndscv = function(mutations, gene_list = NULL, refdb = "hg19", sm = "192r_3w", k
         model = MASS::glm.nb(n_syn ~ offset(log(exp_syn)) - 1 , data = nbrdf)
       } else {
         model = tryCatch({
-          MASS::glm.nb(n_syn ~ offset(log(exp_syn)) + . , data = nbrdf) # We try running the model with covariates
+          MASS::glm.nb(n_syn ~ offset(log(exp_syn)) + . - exp_syn , data = nbrdf) # We try running the model with covariates
         }, warning = function(w){
+          warning(sprintf("The negative binomial regression for substitutions with covariates raised a warning (%s). The covariates have been dropped and the model refitted without them.", conditionMessage(w)), call. = FALSE)
           MASS::glm.nb(n_syn ~ offset(log(exp_syn)) - 1 , data = nbrdf) # If there are warnings or errors we run the model without covariates
         }, error = function(e){
+          warning(sprintf("The negative binomial regression for indels with covariates failed (%s). The covariates have been dropped and the model refitted without them.", conditionMessage(e)), call. = FALSE)
           MASS::glm.nb(n_syn ~ offset(log(exp_syn)) - 1 , data = nbrdf) # If there are warnings or errors we run the model without covariates
         })
       }
@@ -776,10 +778,12 @@ dndscv = function(mutations, gene_list = NULL, refdb = "hg19", sm = "192r_3w", k
           model = MASS::glm.nb(n_indused ~ offset(log(exp_unif)) - 1 , data = nbrdf)
         } else {
           model = tryCatch({
-            MASS::glm.nb(n_indused ~ offset(log(exp_unif)) + . , data = nbrdf) # We try running the model with covariates
+            MASS::glm.nb(n_indused ~ offset(log(exp_unif)) + . - exp_unif , data = nbrdf) # We try running the model with covariates
           }, warning = function(w){
+            warning(sprintf("The negative binomial regression for indels with covariates raised a warning (%s). The covariates have been dropped and the model refitted without them.", conditionMessage(w)), call. = FALSE)
             MASS::glm.nb(n_indused ~ offset(log(exp_unif)) - 1 , data = nbrdf) # If there are warnings or errors we run the model without covariates
           }, error = function(e){
+            warning(sprintf("The negative binomial regression for indels with covariates failed (%s). The covariates have been dropped and the model refitted without them.", conditionMessage(e)), call. = FALSE)
             MASS::glm.nb(n_indused ~ offset(log(exp_unif)) - 1 , data = nbrdf) # If there are warnings or errors we run the model without covariates
           })
         }

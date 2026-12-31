@@ -16,10 +16,10 @@ Although initially designed for cancer genomic studies, this package can also be
     with appropriate caution to study selection in other resequencing studies, such 
     as SNP analyses, mutation accumulation studies in bacteria or for the discovery 
     of mutations causing developmental disorders using data from human trios. Please 
-    study the optional arguments carefully if you are using the dndscv function for 
+    study the optional arguments carefully if you are using the *dndscv* function for 
     other applications.
 	
-When using the dndscv function in the package (sel_cv output object), the background 
+When using the *dndscv* function in the package (sel_cv output object), the background 
     mutation rate of each gene is estimated by combining local information 
 	(synonymous mutations in the gene) and global information (variation of the mutation 
 	rate across genes, exploiting epigenomic covariates), and controlling for the sequence 
@@ -28,11 +28,19 @@ When using the dndscv function in the package (sel_cv output object), the backgr
 	the sensitivity to detect positive selection in sparse datasets.
 	
 Unlike traditional implementations of dN/dS using Markov-chain models, the underlying
-    Poisson assumptions in dNdScv allow the use of more complex context-dependent 
+    Poisson assumptions in *dNdScv* allow the use of more complex context-dependent 
     substitution models and the estimation of dN/dS ratios for truncating mutations. 
     By default, *dNdScv* uses a trinucleotide context-dependent substitution model, 
     which is important to avoid common biases affecting simpler substitution 
 	models in dN/dS (Greenman *et al.*, 2006, and Martincorena *et al*, 2017).
+
+The package contains several functions to run different analyses:
+* *dndscv*: This function runs the *dNdScv* and *dNdSloc* models, as well as global dN/dS calculations.
+* *sitednds* and *codondnds*: These functions calculate dN/dS ratios per site or codon, and provide p-values and q-values using a negative binomial or a lognormal-Poisson model.
+* *withingenednds*: Enables the user to run flexible dN/dS models on user-defined groups of sites (e.g. missense sites in a particular domain or 3D region, specific residue changes, nonsense sites in the last codon of a gene, etc)
+* *genesetdnds*: dN/dS estimates for different groups of genes using an already computed background model (alternatively a user interested in estimating dN/dS on a group of genes can use *dndscv* with the gene_list argument)
+
+Current versions of the *dndscv*, *sitednds*, *codondnds* and *withingenednds* functions provide support for gene-level or site-level correction for duplex coverage, when using duplex sequencing data or other forms of true single-molecule sequencing.
 
 Installation
 --------
